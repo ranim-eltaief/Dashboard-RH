@@ -1,0 +1,22 @@
+import { Module } from '@nestjs/common';
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
+import { MongooseModule } from '@nestjs/mongoose';
+import { UsersModule } from './users/users.module';
+import { AuthModule } from './auth/auth.module';
+import { OffresModule } from './offres/offres.module';
+import { CandidaturesModule } from './candidatures/candidatures.module';
+
+@Module({
+  imports: [
+    MongooseModule.forRoot('mongodb://localhost:27017/HR-dashboard'),
+    UsersModule,
+    AuthModule,
+    OffresModule,
+    CandidaturesModule,
+   
+  ],
+  controllers: [AppController],
+  providers: [AppService],
+})
+export class AppModule {}
